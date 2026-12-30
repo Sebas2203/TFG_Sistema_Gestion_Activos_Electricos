@@ -3,7 +3,7 @@ import { login, register, ping } from "../controllers/auth.controller.js";
 
 const router = Router();
 
-router.get("/ping", ping);
+router.post("/ping", ping);
 router.get("/register", register);
 router.post("/login", login);
 
