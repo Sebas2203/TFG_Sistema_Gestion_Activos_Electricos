@@ -9,14 +9,17 @@ export const createUser = async ({
   email,
   passwordHash,
 }) => {
-  const result = await pool.query("query de postgres...", [
-    firstName,
-    secondName ?? null,
-    lastname,
-    secondLastname,
-    dni,
-    email,
-    passwordHash,
-  ]);
+  const result = await pool.query(
+    "SELECT sp_create_user($1, $2, $3, $4, $5, $6, $7) AS user",
+    [
+      firstName,
+      secondName ?? null,
+      lastname,
+      secondLastname,
+      dni,
+      email,
+      passwordHash,
+    ],
+  );
   return result.rows;
 };
