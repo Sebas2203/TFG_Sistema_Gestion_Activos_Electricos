@@ -8,3 +8,5 @@
 - test: tests
 - chore: tareas de mantenimiento (dependencias, configs, .gitignore)
 - build / ci: build o integración continua
+
+se debe de crear un archivo que se llama .env al mismo nivel que la carpeta de server

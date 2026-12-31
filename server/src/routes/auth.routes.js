@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { login, register } from "../controllers/auth.controller.js";
-import { pool } from "../config/db.js";
+import { login, register, ping } from "../controllers/auth.controller.js";
 
 const router = Router();
 
+// router.post("/ping", ping);
 router.get("/register", register);
 router.post("/login", login);
 

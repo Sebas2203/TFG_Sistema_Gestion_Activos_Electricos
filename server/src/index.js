@@ -1,4 +1,5 @@
-import app from './app.js'
+import app from "./app.js";
+import { PORT } from "./config/config.js";
 
-app.listen(3000);
-console.log('Server on port', 3000);
+app.listen(PORT);
+console.log(`Server is listening on port ${PORT}`);
