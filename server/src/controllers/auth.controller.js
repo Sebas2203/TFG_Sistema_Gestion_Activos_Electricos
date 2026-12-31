@@ -60,7 +60,7 @@ export const register = async (req, res) => {
     });
 
     //crear token y responder
-    const token = await createAccessToken({ id: userdId });
+    const token = await createAccessToken({ id: userdId }); // aqui esta el error
     res.cookie("token", token);
 
     return res.status(201).json({
@@ -69,6 +69,7 @@ export const register = async (req, res) => {
       token,
     });
   } catch (error) {
+    console.log("controller");
     res.status(500).json({ message: error.message });
   }
 };
