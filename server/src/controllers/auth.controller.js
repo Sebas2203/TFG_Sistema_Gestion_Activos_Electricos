@@ -1,4 +1,3 @@
-import { pool } from "../config/db.js";
 import * as Model from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import { createAccessToken } from "../libs/jwt.js";
@@ -27,9 +26,21 @@ export const register = async (req, res) => {
       password: passwordHash,
     });
 
-    res.json(user);
+    const token = await createAccessToken({
+      id: user.us_id,
+    });
+
+    return res.status(201).json({
+      message: "User created successfully",
+      user,
+      token,
+    });
   } catch (error) {
-    console.log(error);
+    console.error(error);
+
+    return res.status(500).json({
+      message: "Error creating user",
+    });
   }
 };
 
