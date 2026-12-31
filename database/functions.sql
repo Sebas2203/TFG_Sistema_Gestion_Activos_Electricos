@@ -1,7 +1,6 @@
 -- Función para registrar un usuario nuevo en la tabla USERS.
--- En PostgreSQL se usa CREATE FUNCTION (una función puede devolver un valor,
--- por eso nos sirve para obtener el US_ID recién creado).
-CREATE OR REPLACE FUNCTION create_user(
+-- Devuelve los datos del usuario creado como JSON (sin la contraseña).
+CREATE OR REPLACE FUNCTION sp_create_user(
     p_first_name       VARCHAR(40),
     p_second_name      VARCHAR(40),
     p_lastname         VARCHAR(40),
@@ -10,11 +9,11 @@ CREATE OR REPLACE FUNCTION create_user(
     p_email            VARCHAR(255),
     p_password_hash    TEXT
 )
-RETURNS INTEGER
+RETURNS JSON
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    v_user_id INTEGER;  -- Aquí guardaremos el ID generado por la base de datos
+    v_user JSON;  -- Aquí guardaremos el usuario creado en formato JSON
 BEGIN
     INSERT INTO USERS (
         US_FIRST_NAME,
@@ -34,10 +33,19 @@ BEGIN
         LOWER(TRIM(p_email)),   -- Guardamos el correo sin espacios y en minúsculas
         p_password_hash         -- Ya viene encriptada desde el controlador
     )
-    -- RETURNING US_ID nos devuelve el ID que generó la columna IDENTITY
-    RETURNING US_ID INTO v_user_id;
+    -- RETURNING nos devuelve la fila insertada; json_build_object la pasa a JSON
+    RETURNING json_build_object(
+        'id',             US_ID,
+        'firstName',      US_FIRST_NAME,
+        'secondName',     US_SECOND_NAME,
+        'lastname',       US_LASTNAME,
+        'secondLastname', US_SECOND_LASTNAME,
+        'dni',            US_DNI,
+        'email',          US_EMAIL,
+        'createdAt',      US_CREATED_AT
+    ) INTO v_user;
 
-    -- Devolvemos el ID para que el controlador pueda usarlo en el token
-    RETURN v_user_id;
+    -- Devolvemos el usuario como JSON
+    RETURN v_user;
 END;
 $$;
