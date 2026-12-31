@@ -7,7 +7,7 @@ export const createUser = async ({
   secondLastname,
   dni,
   email,
-  passwordHash,
+  password,
 }) => {
   const result = await pool.query(
     "SELECT sp_create_user($1, $2, $3, $4, $5, $6, $7) AS user",
@@ -18,7 +18,7 @@ export const createUser = async ({
       secondLastname,
       dni,
       email,
-      passwordHash,
+      password,
     ],
   );
   return result.rows;
